@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Even or Odd Checker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+    input, button {
+      padding: 10px;
+      margin: 5px;
+      font-size: 16px;
+    }
+    #result {
+      margin-top: 20px;
+      font-weight: bold;
+      color: darkblue;
+    }
+  </style>
+</head>
+<body>
+  <h2>Even or Odd Number Checker</h2>
+  
+  <input type="number" id="numberInput" placeholder="Enter a number">
+  <button onclick="checkNumber()">Check</button>
+  
+  <div id="result"></div>
+  
+  <script>
+    function checkNumber() {
+      const inputValue = document.getElementById("numberInput").value;
+      const num = Number(inputValue);
+      const resultDiv = document.getElementById("result");
+
+      if (inputValue.trim() === "" || isNaN(num)) {
+        resultDiv.innerHTML = "⚠️ Please enter a number!";
+      } else if (num % 2 === 0) {
+        resultDiv.innerHTML = num + " is an Even number ✅";
+      } else {
+        resultDiv.innerHTML = num + " is an Odd number 🔢";
+      }
+    }
+  </script>
+</body>
+</html>
